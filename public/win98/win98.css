@@ -3,8 +3,8 @@
     font-family: "Pixelated MS Sans Serif";
     font-style: normal;
     font-weight: 400;
-    src: url("/win98/ms_sans_serif.woff2") format("woff2"),
-         url("/win98/ms_sans_serif.woff") format("woff");
+    src: url("ms_sans_serif.woff2") format("woff2"),
+         url("ms_sans_serif.woff") format("woff");
 }
 
 @font-face
@@ -12,17 +12,17 @@
     font-family: "Pixelated MS Sans Serif";
     font-style: normal;
     font-weight: 700;
-    src: url("/win98/ms_sans_serif_bold.woff2") format("woff2"),
-         url("/win98/ms_sans_serif_bold.woff") format("woff");
+    src: url("ms_sans_serif_bold.woff2") format("woff2"),
+         url("ms_sans_serif_bold.woff") format("woff");
 }
 
 @font-face
 {
     font-family: "Fixedsys Excelsior";
     src:
-        url("https://cdn.jsdelivr.net/npm/@south-paw/typeface-fixed-system-excelsior@1.0.0/font/fsex300-webfont.woff")
+        url("https://cdn.jsdelivr.net/npm/@south-paw/typeface-fixed-system-excelsior@1.0.0/files/fsex300.woff")
             format("woff"),
-        url("https://cdn.jsdelivr.net/npm/@south-paw/typeface-fixed-system-excelsior@1.0.0/font/fsex300-webfont.ttf")
+        url("https://cdn.jsdelivr.net/npm/@south-paw/typeface-fixed-system-excelsior@1.0.0/files/fsex300.ttf")
             format("truetype");
     font-weight: 400;
     font-style: normal;
@@ -109,15 +109,23 @@
     -webkit-user-select: text;
 }
 
-.win98-msdos .msdos-terminal input
+/* invisible input that receives typing; 16px stops iOS from zooming the page on focus */
+.win98-msdos .msdos-terminal .msdos-hidden-input
 {
-    background: transparent !important;
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 1px;
+    height: 1px;
+    padding: 0;
     border: none !important;
     outline: none !important;
-    color: #fff !important;
-    font: inherit !important;
-    flex: 1;
-    min-width: 0;
+    background: transparent !important;
+    color: transparent !important;
+    caret-color: transparent;
+    font-size: 16px !important;
+    opacity: 0;
+    pointer-events: none;
 }
 
 body.win98-mode
@@ -2412,6 +2420,13 @@ body.win98-mode
     .win98-context-menu-item { padding: 9px 18px 9px 8px; }
 
     .win98-container .desktop-icon { padding: 6px 0; }
+
+    /* iOS zooms the whole page when a field under 16px gets focus */
+    .win98-container input[type="text"],
+    .win98-container input[type="email"],
+    .win98-container input[type="number"],
+    .win98-container input:not([type]),
+    .win98-container textarea { font-size: 16px !important; }
 }
 
 /* calculator keys share grid columns; 98.css gives buttons a 75px min-width that overflows the window */

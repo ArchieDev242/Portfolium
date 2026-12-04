@@ -653,36 +653,36 @@ const Win98_msdos = ({ onClose, onFocus, onMinimize, isMinimized, onOpenWindow, 
             </div>
           ))}
 
-          {/* Active prompt line with blinking block cursor */}
-          <div style = {{ display: 'flex', alignItems: 'center', flexWrap: 'wrap' }}>
+          {/* Active prompt line: one inline run so long commands wrap like the history lines */}
+          <div style = {{ position: 'relative', whiteSpace: 'pre-wrap', wordBreak: 'break-all' }}>
             <span>{prompt_str}</span>
-            <span style = {{ whiteSpace: 'pre' }}>{input}</span>
-            <span 
-              className = "dos-cursor" 
-              style = {{ 
+            <span>{input}</span>
+            <span
+              className = "dos-cursor"
+              style = {{
                 display: 'inline-block',
-                width: '8px', 
-                height: '14px', 
+                width: '0.6em',
+                height: '1em',
+                verticalAlign: 'text-bottom',
                 background: colors.text,
                 marginLeft: '1px',
                 animation: 'dos-blink 1s step-start infinite'
-              }} 
+              }}
             />
+            {/* hidden real input: phone keyboards need it unchanged (no caps, no autocorrect) and 16px+ to skip iOS zoom */}
             <input
               ref = {input_ref}
               type = "text"
+              className = "msdos-hidden-input"
               value = {input}
               onChange = {(e) => set_input(e.target.value)}
               onKeyDown = {handle_key_down}
               autoComplete = "off"
+              autoCapitalize = "off"
+              autoCorrect = "off"
               spellCheck = {false}
-              style = {{
-                position: 'absolute',
-                opacity: 0,
-                pointerEvents: 'none',
-                width: 0,
-                height: 0
-              }}
+              enterKeyHint = "go"
+              aria-label = "Command"
             />
           </div>
         </div>

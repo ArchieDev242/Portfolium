@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import { withBasePath } from "@/lib/asset-path";
 
 const SkillNode = ({
   title,
@@ -1233,7 +1234,11 @@ const SkillTree = () => {
       style = {{ cursor: is_dragging ? "grabbing" : "grab" }}
     >
       {/* Background with stars */}
-      <div className = "absolute inset-0 bg-[url('/images/stars-bg.png')] opacity-30"></div>
+      <div
+        className = "absolute inset-0 opacity-30"
+        style = {{ backgroundImage: `url('${withBasePath('/images/stars-bg.png')}')` }}
+      />
+
 
       {/* Draggable and zoomable content container */}
       <div

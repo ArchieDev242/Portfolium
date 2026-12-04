@@ -178,21 +178,8 @@ const Win98_contact = ({ onClose, onFocus, onMinimize, isMinimized, isActive, zI
                 <button 
                   type = "button"
                   onClick = {() => set_form_data({ name: "", email: "", message: "" })}
-                  style = {{ 
-                    minWidth: '80px',
-                    display: 'flex',
-                    alignItems: 'center',
-                    gap: '5px',
-                    justifyContent: 'center'
-                  }}
+                  style = {{ minWidth: '80px' }}
                 >
-                  <Image 
-                    src = {getWin98Icon(WIN98_ICONS.refresh)}
-                    alt = "Clear"
-                    width = {16}
-                    height = {16}
-                    style = {{ imageRendering: 'pixelated' }}
-                  />
                   Clear
                 </button>
               </div>

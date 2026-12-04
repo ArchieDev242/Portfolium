@@ -8,9 +8,8 @@ import { ScrollArea } from "@/components/ui/scroll-area";
 import Link from "next/link";
 import { projectsData } from "@/data/projects";
 import { withBasePath } from "@/lib/asset-path";
-import AddProjectModal from "@/components/AddProjectModal";
 
-// the add-project button only exists in `npm run dev`; static export builds never show it
+// the add-project button and the /admin/projects editor only exist in `npm run dev`
 const IS_ADMIN = process.env.NODE_ENV === "development";
 
 const IconComponent = ({ name }) => {
@@ -101,7 +100,6 @@ const ProjectsPage = () => {
   const [selected_category, set_selected_category] = useState(
     Projects.categories[0]?.name || "",
   );
-  const [is_add_modal_open, set_is_add_modal_open] = useState(false);
 
   const current_category =
     Projects.categories.find((cat) => cat.name === selected_category) ||
@@ -125,16 +123,13 @@ const ProjectsPage = () => {
       className = "min-h-[80vh] flex items-center justify-center py-12 xl:py-0"
     >
       {IS_ADMIN && (
-        <button
-          onClick = {() => set_is_add_modal_open(true)}
-          className = "fixed bottom-24 right-6 z-40 w-14 h-14 rounded-full bg-accent-default text-black text-2xl font-bold shadow-lg hover:scale-110 transition-transform"
+        <Link
+          href = "/admin/projects"
+          className = "fixed bottom-24 right-6 z-40 w-14 h-14 rounded-full bg-accent-default text-black text-2xl font-bold shadow-lg hover:scale-110 transition-transform flex items-center justify-center"
           title = "Add Project"
         >
           +
-        </button>
-      )}
-      {is_add_modal_open && (
-        <AddProjectModal onClose = {() => set_is_add_modal_open(false)} />
+        </Link>
       )}
       <div className = "container mx-auto">
         <div className = "flex flex-col gap-8">

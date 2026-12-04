@@ -10,6 +10,8 @@ const CASCADE_START = 100;
 const CASCADE_STEP = 24;
 const CASCADE_STEPS = 8;
 const TASKBAR_HEIGHT = 30;
+// visual viewport this much shorter than the layout one means the on-screen keyboard is up
+const KEYBOARD_MIN_HEIGHT = 120;
 
 // each new window opens a step down-right from the last one, like real Win98
 let cascade_index = 0;
@@ -51,6 +53,7 @@ const Windows98Window = ({
   const [is_maximized, set_is_maximized] = useState(false);
   const [previous_position, set_previous_position] = useState({ x: 100, y: 100 });
   const [window_size, set_window_size] = useState({ width, height });
+  const [full_top, set_full_top] = useState(0);
   const is_mobile = useIsMobile();
   const is_full = is_maximized || is_mobile;
 
@@ -93,8 +96,19 @@ const Windows98Window = ({
     const fit_to_screen = () => {
       const max_height = window.innerHeight - TASKBAR_HEIGHT;
 
-      // phones always show windows full screen
-      if(is_maximized || is_mobile_screen())
+      // phones always show windows full screen; while the on-screen keyboard is up,
+      // fill only the visible area above it (iOS keeps the layout height and scrolls instead)
+      if(is_mobile_screen())
+      {
+        const view = window.visualViewport;
+        const keyboard_open = view && window.innerHeight - view.height > KEYBOARD_MIN_HEIGHT;
+        set_full_top(keyboard_open ? view.offsetTop : 0);
+        set_window_size({ width: window.innerWidth, height: keyboard_open ? view.height : max_height });
+        return;
+      }
+
+      set_full_top(0);
+      if(is_maximized)
       {
         set_window_size({ width: window.innerWidth, height: max_height });
         return;
@@ -111,7 +125,13 @@ const Windows98Window = ({
 
     fit_to_screen();
     window.addEventListener('resize', fit_to_screen);
-    return () => window.removeEventListener('resize', fit_to_screen);
+    window.visualViewport?.addEventListener('resize', fit_to_screen);
+    window.visualViewport?.addEventListener('scroll', fit_to_screen);
+    return () => {
+      window.removeEventListener('resize', fit_to_screen);
+      window.visualViewport?.removeEventListener('resize', fit_to_screen);
+      window.visualViewport?.removeEventListener('scroll', fit_to_screen);
+    };
   }, [is_maximized, is_mobile, width, height]);
 
   const handle_minimize = () => {
@@ -183,7 +203,7 @@ const Windows98Window = ({
           color: '#000000',
           position: 'fixed',
           left: is_full ? 0 : `${position.x}px`,
-          top: is_full ? 0 : `${position.y}px`,
+          top: is_full ? `${full_top}px` : `${position.y}px`,
           width: `${window_size.width}px`,
           height: `${window_size.height}px`,
           zIndex: zIndex,

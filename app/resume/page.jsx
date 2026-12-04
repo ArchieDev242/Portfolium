@@ -6,9 +6,9 @@ import {
 } from "react-icons/fa";
 import {
   SiTailwindcss, SiNextdotjs, SiUnrealengine, SiCplusplus, SiLua, SiBlender,
-  SiAdobephotoshop, SiC, SiCinema4D,
+  SiC, SiCinema4D,
 } from "react-icons/si";
-import { DiCsharp } from "react-icons/di";
+import { DiCsharp, DiPhotoshop } from "react-icons/di";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { ScrollArea } from "@/components/ui/scroll-area";
@@ -84,7 +84,7 @@ const Skills = {
     { name: "Web Dev", items: [{ title: "JavaScript", icon: <FaJs /> }, { title: "React.js", icon: <FaReact /> }, { title: "Next.js", icon: <SiNextdotjs /> }, { title: "Node.js", icon: <FaNodeJs /> }] },
     { name: "Game Dev", items: [{ title: "Unreal Engine", icon: <SiUnrealengine /> }, { title: "Unity", icon: <FaUnity /> }, { title: "C++", icon: <SiCplusplus /> }, { title: "C#", icon: <FaCode /> }, { title: "Lua", icon: <SiLua /> }] },
     { name: "Design", items: [{ title: "HTML5", icon: <FaHtml5 /> }, { title: "CSS3", icon: <FaCss3 /> }, { title: "Tailwind", icon: <SiTailwindcss /> }] },
-    { name: "Tools", items: [{ title: "Figma", icon: <FaFigma /> }, { title: "Blender", icon: <SiBlender /> }, { title: "Cinema 4D", icon: <SiCinema4D /> }, { title: "Photoshop", icon: <SiAdobephotoshop /> }] },
+    { name: "Tools", items: [{ title: "Figma", icon: <FaFigma /> }, { title: "Blender", icon: <SiBlender /> }, { title: "Cinema 4D", icon: <SiCinema4D /> }, { title: "Photoshop", icon: <DiPhotoshop /> }] },
   ],
 };
 
