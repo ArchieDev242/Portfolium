@@ -6,8 +6,9 @@ import Windows98Window from "./Windows98Window";
 import { projectsData } from "@/data/projects";
 import { getWin98Icon, WIN98_ICONS } from "@/lib/win98-icons";
 import { withBasePath } from "@/lib/asset-path";
+import { is_game_group, project_link_text } from "@/lib/project-kind";
 
-const Win98_projects = ({ onClose, onFocus, onMinimize, isMinimized, isActive, zIndex }) => {
+const Win98_projects = ({ onClose, onFocus, onMinimize, isMinimized, isActive, zIndex, onOpenPage = null }) => {
   const [selected_category, set_selected_category] = useState(0);
 
   return (
@@ -241,6 +242,29 @@ const Win98_projects = ({ onClose, onFocus, onMinimize, isMinimized, isActive, z
                   <div
                     style = {{ display: "flex", gap: "5px", flexWrap: "wrap" }}
                   >
+                    {onOpenPage && (
+                      <button
+                        // stop the click reaching the window, whose onClick would raise Projects back over the new IE window
+                        onClick = {(e) => { e.stopPropagation(); onOpenPage(`/projects/${project.slug}/`); }}
+                        style = {{
+                          fontSize: "10px",
+                          padding: "2px 8px",
+                          display: "flex",
+                          alignItems: "center",
+                          gap: "3px",
+                        }}
+                      >
+                        <Image
+                          src = {getWin98Icon(WIN98_ICONS.file_lines)}
+                          alt = ""
+                          width = {12}
+                          height = {12}
+                          unoptimized
+                          style = {{ imageRendering: "pixelated" }}
+                        />
+                        View Page
+                      </button>
+                    )}
                     {project.links?.playGame && (
                       <button
                         onClick = {() =>
@@ -255,14 +279,14 @@ const Win98_projects = ({ onClose, onFocus, onMinimize, isMinimized, isActive, z
                         }}
                       >
                         <Image
-                          src = {getWin98Icon(WIN98_ICONS.media_play)}
-                          alt = "Play Game"
+                          src = {getWin98Icon(is_game_group(projectsData.categories[selected_category].name) ? WIN98_ICONS.media_play : WIN98_ICONS.globe)}
+                          alt = ""
                           width = {12}
                           height = {12}
                           unoptimized
                           style = {{ imageRendering: "pixelated" }}
                         />
-                        Play Game
+                        {project_link_text(is_game_group(projectsData.categories[selected_category].name)).open}
                       </button>
                     )}
                     {project.links?.gamebanana && (

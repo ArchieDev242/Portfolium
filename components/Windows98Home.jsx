@@ -189,6 +189,7 @@ const Windows98Home = () => {
     { id: 'notepad', name: 'Notepad', position: { x: 20, y: 420 }, icon: WIN98_ICONS.notepad, type: 'app', action: () => open_window('notepad') },
     { id: 'msdos', name: 'MS-DOS Prompt', position: { x: 20, y: 500 }, icon: WIN98_ICONS.cmd, type: 'app', action: () => open_window('msdos') },
     { id: 'theme-manager', name: 'Theme Manager', position: { x: 20, y: 580 }, icon: WIN98_ICONS.themes, type: 'system', action: () => open_window('display') },
+    { id: 'internet-explorer', name: 'Internet Explorer', position: { x: 20, y: 660 }, icon: WIN98_ICONS.globe, type: 'system', action: () => open_page('/') },
   ]);
   const [dragging_icon, set_dragging_icon] = useState(null);
   const [drag_icon_offset, set_drag_icon_offset] = useState({ x: 0, y: 0 });
@@ -198,6 +199,8 @@ const Windows98Home = () => {
   
   const [user_files, set_user_files] = useState([]);
   const [recycle_bin_files, set_recycle_bin_files] = useState([]);
+  // { url, id } for the Internet Explorer window; a new id navigates it
+  const [explorer_request, set_explorer_request] = useState(null);
   const [file_counter, set_file_counter] = useState(1);
   const [desktop_ready, set_desktop_ready] = useState(false);
   const [context_menu_data, set_context_menu_data] = useState(null);
@@ -268,6 +271,12 @@ const Windows98Home = () => {
     set_active_windows(prev => prev.includes(windowId) ? prev : [...prev, windowId]);
     set_minimized_windows(prev => prev.filter(id => id !== windowId));
     bring_to_front(windowId);
+  };
+
+  // opens one of the portfolio's own pages ("/projects/x/") in the Internet Explorer window
+  const open_page = (path) => {
+    set_explorer_request({ url: path, id: Date.now() });
+    open_window('explorer');
   };
 
   const closeWindow = (windowId) => {
@@ -696,6 +705,9 @@ const Windows98Home = () => {
     } else if(lower === 'contact')
     {
       open_window('contact');
+    } else if(lower === 'iexplore' || lower === 'iexplore.exe' || lower === 'explorer' || lower === 'ie')
+    {
+      open_page('/');
     } else if(lower === 'portfolio' || lower === 'portfolio.exe')
     {
       focus_window('portfolio');
@@ -1646,6 +1658,7 @@ const Windows98Home = () => {
               msdos: { title: 'MS-DOS Prompt', icon: WIN98_ICONS.cmd },
               calculator: { title: 'Calculator', icon: WIN98_ICONS.executable },
               display: { title: 'Display Properties', icon: WIN98_ICONS.monitor },
+              explorer: { title: 'Internet Explorer', icon: WIN98_ICONS.globe },
               recycle_bin: { title: 'Recycle Bin', icon: recycle_bin_files.length > 0 ? WIN98_ICONS.recycle_full : WIN98_ICONS.recycle_empty }
             };
             const info = windowInfo[windowId];
@@ -1742,6 +1755,15 @@ const Windows98Home = () => {
                       <div style = {{ display: 'flex', alignItems: 'center', gap: '8px' }}>
                         <Image src = {getWin98Icon(WIN98_ICONS.executable)} width = {16} height = {16} alt = "" unoptimized style = {{ imageRendering: 'pixelated' }} />
                         <span>Calculator</span>
+                      </div>
+                    </div>
+                    <div 
+                      className = "win98-start-menu-item"
+                      onClick = {() => { open_page('/'); set_start_menu_open(false); set_active_start_submenu(null); }}
+                    >
+                      <div style = {{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                        <Image src = {getWin98Icon(WIN98_ICONS.globe)} width = {16} height = {16} alt = "" unoptimized style = {{ imageRendering: 'pixelated' }} />
+                        <span>Internet Explorer</span>
                       </div>
                     </div>
                     <div className = "win98-start-menu-separator" />
@@ -1984,6 +2006,8 @@ const Windows98Home = () => {
         onFocusWindow = {focus_window}
         onMinimizeWindow = {minimize_child_window}
         onOpenWindow = {open_window}
+        onOpenPage = {open_page}
+        explorerRequest = {explorer_request}
         activeWindowId = {active_window_id}
         windowZIndexes = {window_z_indexes}
         notepadFile = {current_notepad_file}

@@ -13,11 +13,15 @@ import {
   FaSearchPlus,
   FaSearchMinus,
   FaCompress,
+  FaGamepad,
+  FaGlobe,
 } from "react-icons/fa";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getProjectBySlug } from "@/data/projects";
 import { withBasePath } from "@/lib/asset-path";
+import PlayableEmbed from "@/components/PlayableEmbed";
+import { is_game_project, project_link_text } from "@/lib/project-kind";
 import { useEffect, useState } from "react";
 
 const ProjectPageClient = ({ params }) => {
@@ -175,6 +179,9 @@ const ProjectPageClient = ({ params }) => {
   }
 
   if(!project) notFound();
+
+  const is_game = is_game_project(project.slug);
+  const link_text = project_link_text(is_game);
 
   return (
     <motion.div
@@ -361,6 +368,15 @@ const ProjectPageClient = ({ params }) => {
 
             {/* Action Buttons */}
             <div className = "flex flex-wrap gap-4">
+              {project.embed && (
+                <a
+                  href = "#play"
+                  className = "inline-flex items-center gap-2 px-6 py-3 bg-accent-default hover:bg-accent-default/80 rounded-lg transition-colors text-black font-semibold"
+                >
+                  {is_game ? <FaGamepad /> : <FaGlobe />}
+                  {link_text.here}
+                </a>
+              )}
               {project.links?.playGame && (
                 <a
                   href = {project.links.playGame}
@@ -369,7 +385,7 @@ const ProjectPageClient = ({ params }) => {
                   className = "inline-flex items-center gap-2 px-6 py-3 bg-green-600 hover:bg-green-700 rounded-lg transition-colors text-white"
                 >
                   <FaExternalLinkAlt />
-                  🎮 Play Game
+                  {is_game ? `🎮 ${link_text.open}` : link_text.open}
                 </a>
               )}
               {project.links?.github && (
@@ -408,6 +424,20 @@ const ProjectPageClient = ({ params }) => {
             </div>
           </div>
         </div>
+
+        {/* Playable web build */}
+        {project.embed && (
+          <section id = "play" className = "mb-12 scroll-mt-8">
+            <h2 className = "text-2xl font-bold mb-4 text-accent-default">{link_text.section}</h2>
+            <PlayableEmbed
+              url = {project.embed}
+              size = {project.embedSize}
+              title = {project.title}
+              cover = {withBasePath(project.image)}
+              is_game = {is_game}
+            />
+          </section>
+        )}
 
         {/* Detailed Description for FNF Project */}
         {project.slug === "fnf-cutscene-lua-script" && (

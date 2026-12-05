@@ -99,6 +99,11 @@ const projects_data = {
             "Cross-platform compatibility achieved",
             "Clean, maintainable code structure",
           ],
+          embed: "https://archiedev242.github.io/arcanoid_js/",
+          embedSize: {
+            width: 1920,
+            height: 1100,
+          },
         },
         {
           title: "The Loop Place",

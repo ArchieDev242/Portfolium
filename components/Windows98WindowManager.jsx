@@ -8,6 +8,7 @@ import Win98_notepad from './Windows98Notepad';
 import Win98_msdos from './Windows98MSDOS';
 import Windows98Calculator from './Windows98Calculator';
 import Windows98RecycleBin from './Windows98RecycleBin';
+import Windows98Explorer from './Windows98Explorer';
 
 const Win98_window_manager = ({
   activeWindows,
@@ -16,6 +17,8 @@ const Win98_window_manager = ({
   onFocusWindow,
   onMinimizeWindow,
   onOpenWindow,
+  onOpenPage = null,
+  explorerRequest = null,
   activeWindowId,
   windowZIndexes,
   notepadFile = null,
@@ -46,6 +49,7 @@ const Win98_window_manager = ({
           isMinimized = {minimizedWindows.includes('projects')}
           isActive = {activeWindowId === 'projects'} 
           zIndex = {windowZIndexes.projects} 
+          onOpenPage = {onOpenPage}
         />
       )}
       {activeWindows.includes('contact') && (
@@ -89,6 +93,17 @@ const Win98_window_manager = ({
           isMinimized = {minimizedWindows.includes('calculator')}
           isActive = {activeWindowId === 'calculator'}
           zIndex = {windowZIndexes.calculator || 1000}
+        />
+      )}
+      {activeWindows.includes('explorer') && (
+        <Windows98Explorer
+          request = {explorerRequest}
+          onClose = {() => onCloseWindow('explorer')}
+          onFocus = {() => onFocusWindow('explorer')}
+          onMinimize = {() => onMinimizeWindow('explorer')}
+          isMinimized = {minimizedWindows.includes('explorer')}
+          isActive = {activeWindowId === 'explorer'}
+          zIndex = {windowZIndexes.explorer || 1000}
         />
       )}
       {activeWindows.includes('recycle_bin') && (
